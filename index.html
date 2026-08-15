@@ -1,14 +1,661 @@
 <!doctype html>
-<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Omshivaprakash H L - Digital Archivist & Entrepreneur with 20+ years building language tech and archival initiatives for art, history, culture and literature. #ServantsOfKnowledge #Sanchaya #SanchiFoundation">
     <title>Omshivaprakash H L</title>
+    <style>
+        :root {
+            --first-color: #1c2b4a;
+            --second-color: #15223a;
+            --third-color: #ffffff;
+            --text-color1: #1c2b4a;
+            --text-color2: #ffffff;
+            --text-color3: #8a6b34;
+            --gold: #b08d57;
+            --gold-light: #d9bd8f;
+            --hover-color: rgba(176, 141, 87, 0.12);
+            --active-color: rgba(176, 141, 87, 0.18);
+            --span-color: #5b6472;
+            --text-background: #f7f4ee;
+            --border-color: #e4dfd3;
+            --border-dropdown: #d9cfbc;
+            --primary-gradient: linear-gradient(135deg, #1c2b4a 0%, #2e4060 100%);
+            --card-shadow: 0 4px 20px rgba(28, 43, 74, 0.08);
+            --card-shadow-hover: 0 8px 30px rgba(28, 43, 74, 0.16);
+            --radius: 12px;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            color: var(--text-color1);
+            background: var(--third-color);
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
+        }
+        h1, h2, h3, h4 {
+            line-height: 1.25;
+            color: var(--text-color1);
+            font-weight: 700;
+        }
+        a { color: var(--text-color3); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        .container { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+        /* ---------- Hero ---------- */
+        .hero {
+            background: var(--primary-gradient);
+            color: #fff;
+            padding: 72px 0 64px;
+        }
+        .hero .container { display: flex; gap: 40px; align-items: center; flex-wrap: wrap; }
+        .avatar {
+            width: 140px; height: 140px; flex: 0 0 140px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #fff;
+            display: flex; align-items: center; justify-content: center;
+            box-shadow: 0 12px 32px rgba(0,0,0,.3);
+            border: 3px solid var(--gold-light);
+        }
+        .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .hero h1 { color: #fff; font-size: clamp(30px, 4.5vw, 44px); margin-bottom: 6px; }
+        .hero .tagline { font-size: 17px; color: rgba(255,255,255,.9); margin-bottom: 10px; }
+        .hero .hashtags { font-weight: 600; color: var(--gold-light); margin-bottom: 16px; }
+        .hero p { color: rgba(255,255,255,.88); max-width: 660px; font-size: 16px; }
+        .hero-meta { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 20px; font-size: 14px; }
+        .hero-meta a { color: #fff; font-weight: 600; }
+        .hero-meta span::before { content: "·"; margin-right: 12px; color: rgba(217,189,143,.6); }
+        .hero-meta span:first-child::before { content: ""; margin-right: 0; }
+
+        /* ---------- Nav ---------- */
+        nav {
+            position: sticky; top: 0; z-index: 10;
+            background: rgba(255,255,255,.94);
+            backdrop-filter: blur(8px);
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+        }
+        nav .container { display: flex; align-items: center; gap: 22px; padding-top: 12px; padding-bottom: 12px; overflow-x: auto; }
+        nav .brand { font-weight: 700; font-size: 15px; letter-spacing: .3px; color: var(--text-color1); margin-right: auto; white-space: nowrap; }
+        nav a { font-size: 14px; color: var(--span-color); font-weight: 500; white-space: nowrap; padding: 4px 2px; }
+        nav a:hover { color: var(--text-color3); text-decoration: none; }
+
+        section { padding: 56px 0; }
+        section.alt { background: var(--text-background); }
+        section + section { border-top: 1px solid var(--border-color); }
+        section.alt + section { border-top: none; }
+        .section-label { font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--text-color3); font-weight: 700; margin-bottom: 6px; }
+        h2 { font-size: clamp(24px, 3vw, 32px); margin-bottom: 14px; }
+        .section-intro { color: var(--span-color); max-width: 800px; margin-bottom: 28px; font-size: 16px; }
+        .section-intro a { font-weight: 600; }
+        .section-intro strong { color: var(--text-color1); }
+
+        /* ---------- Cards ---------- */
+        .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; }
+        .card {
+            background: var(--third-color);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 22px 22px 20px;
+            box-shadow: var(--card-shadow);
+            display: flex; flex-direction: column; gap: 6px;
+            transition: transform .15s ease, box-shadow .15s ease;
+        }
+        .card:hover { transform: translateY(-2px); box-shadow: var(--card-shadow-hover); }
+        .card h3 { font-size: 18px; }
+        .card p { font-size: 14px; color: var(--span-color); flex: 1; }
+        .card .links { display: flex; flex-wrap: wrap; gap: 12px; font-size: 13px; font-weight: 600; margin-top: 8px; }
+
+        /* ---------- Initiative headers ---------- */
+        .initiative { padding: 60px 0; }
+        .initiative-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
+        .initiative-head h2 { margin-bottom: 0; }
+        .initiative-badge {
+            font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+            padding: 5px 14px; border-radius: 999px; color: #fff;
+        }
+        .badge-sok { background: var(--first-color); }
+        .badge-sanchaya { background: var(--gold); }
+        .badge-sanchi { background: var(--second-color); }
+        .initiative .section-intro { margin-bottom: 26px; }
+        .card h3 a:hover { text-decoration: none; border-bottom: 1px solid currentColor; }
+
+        /* ---------- Stats ---------- */
+        .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 18px; margin-bottom: 32px; }
+        .stat { background: var(--third-color); border: 1px solid var(--border-color); border-radius: var(--radius); padding: 20px; text-align: center; box-shadow: var(--card-shadow); }
+        .stat .num { font-size: 30px; font-weight: 800; color: var(--text-color3); }
+        .stat .lbl { font-size: 13px; color: var(--span-color); }
+
+        /* ---------- Pillars ---------- */
+        .pillars { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 18px; margin-bottom: 34px; }
+        .pillar { border-left: 3px solid var(--border-dropdown); padding: 4px 0 4px 16px; }
+        .pillar h4 { font-size: 17px; margin-bottom: 4px; }
+        .pillar p { font-size: 14px; color: var(--span-color); }
+
+        /* ---------- Timeline ---------- */
+        .timeline { position: relative; margin: 8px 0 8px 6px; padding-left: 28px; }
+        .timeline::before { content: ""; position: absolute; left: 6px; top: 6px; bottom: 6px; width: 2px; background: var(--border-dropdown); }
+        .tl-item { position: relative; padding-bottom: 26px; }
+        .tl-item:last-child { padding-bottom: 0; }
+        .tl-item::before {
+            content: ""; position: absolute; left: -28px; top: 6px;
+            width: 12px; height: 12px; border-radius: 50%;
+            background: var(--third-color); border: 3px solid var(--text-color3);
+        }
+        .tl-year { font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--text-color3); }
+        .tl-item h3 { font-size: 18px; margin: 2px 0 4px; }
+        .tl-item p { font-size: 15px; color: var(--span-color); max-width: 760px; }
+        .tl-item p strong { color: var(--text-color1); }
+
+        /* ---------- Award list ---------- */
+        .awards { display: grid; gap: 12px; }
+        .award {
+            background: var(--third-color); border: 1px solid var(--border-color); border-radius: var(--radius);
+            padding: 16px 20px; box-shadow: var(--card-shadow);
+            display: flex; gap: 16px; align-items: baseline;
+        }
+        .award .year { font-size: 13px; font-weight: 700; color: var(--text-color3); flex: 0 0 64px; letter-spacing: .5px; }
+        .award h3 { font-size: 16px; }
+        .award p { font-size: 14px; color: var(--span-color); }
+
+        /* ---------- Press ---------- */
+        .press { display: grid; gap: 14px; }
+        .press-item {
+            background: var(--third-color); border: 1px solid var(--border-color); border-radius: var(--radius);
+            padding: 18px 20px; box-shadow: var(--card-shadow);
+        }
+        .press-item .who { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--span-color); margin-bottom: 4px; }
+        .press-item h3 { font-size: 17px; margin-bottom: 6px; }
+        .press-item h3 a { color: var(--text-color1); }
+        .press-item h3 a:hover { color: var(--text-color3); text-decoration: none; }
+        .press-item p { font-size: 14px; color: var(--span-color); }
+
+        /* ---------- Chips ---------- */
+        .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 6px; }
+        .chip {
+            background: var(--third-color); border: 1px solid var(--border-dropdown); border-radius: 999px;
+            padding: 8px 16px; font-size: 14px; color: var(--text-color1); box-shadow: var(--card-shadow);
+            transition: border-color .15s ease, color .15s ease;
+        }
+        .chip:hover { border-color: var(--text-color3); }
+        .chip a { color: var(--text-color3); font-weight: 600; }
+        .chip a:hover { text-decoration: none; border-bottom: 1px solid currentColor; }
+
+        /* ---------- Footer ---------- */
+        footer {
+            border-top: 1px solid var(--border-color);
+            background: var(--text-background);
+            padding: 32px 0 40px;
+            color: var(--span-color);
+            font-size: 14px;
+            text-align: center;
+        }
+        footer .links { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 10px; font-weight: 600; }
+
+        @media (max-width: 640px) {
+            .hero { padding: 48px 0; }
+            .avatar { width: 96px; height: 96px; flex-basis: 96px; font-size: 40px; }
+        }
+    </style>
 </head>
 <body>
-    <h1>Welcome to Omshivaprakash's Website</h1>
-    <p>A technologist, entrepreneur, and cultural archivist passionate about Kannada and technology.</p>
+
+    <header class="hero">
+        <div class="container">
+            <div class="avatar"><img id="profile-pic" src="https://live.staticflickr.com/65535/54332382422_1738018d48_b.jpg" alt="Omshivaprakash H L"></div>
+            <div>
+                <h1>Omshivaprakash H L</h1>
+                <div class="tagline">Digital Archivist · Entrepreneur · Language Technologist</div>
+                <div class="hashtags">#ServantsOfKnowledge &nbsp;·&nbsp; #Sanchaya &nbsp;·&nbsp; #SanchiFoundation</div>
+                <p>
+                    I'm a digital archivist and entrepreneur from Bengaluru. For over <strong>20 years</strong> I've worked
+                    in technology - and for most of that time I've been putting it to work for my mother tongue, Kannada.
+                    I've helped put 1.75 lakh+ books and manuscripts online, built research tools for 11th-century poetry, and documented
+                    theatre and folk art that might otherwise have vanished. My belief is simple: knowledge should be
+                    free, open, and available to everyone.
+                </p>
+                <div class="hero-meta">
+                    <span>Bengaluru, India</span>
+                    <span><a href="https://github.com/omshivaprakash" target="_blank" rel="noopener">GitHub</a></span>
+                    <span><a href="https://sanchaya.org" target="_blank" rel="noopener">Sanchaya</a></span>
+                    <span><a href="https://sanchifoundation.org" target="_blank" rel="noopener">Sanchi Foundation</a></span>
+                    <span><a href="https://linuxaayana.net" target="_blank" rel="noopener">Linuxaayana</a></span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <span class="brand">Omshivaprakash H L</span>
+            <a href="#about">About</a>
+            <a href="#journey">Journey</a>
+            <a href="#servantsofknowledge">#ServantsOfKnowledge</a>
+            <a href="#sanchaya">Sanchaya</a>
+            <a href="#sanchi">Sanchi Foundation</a>
+            <a href="#community">Community</a>
+            <a href="#awards">Awards</a>
+            <a href="#recognition">Talks &amp; Press</a>
+        </div>
+    </nav>
+
+    <!-- About -->
+    <section id="about">
+        <div class="container">
+            <div class="section-label">About</div>
+            <h2>Twenty years of technology, in service of a language</h2>
+            <p class="section-intro">
+                I started out teaching computers, spent the middle of my career architecting cloud systems and leading
+                business development, and somehow ended up as one of the people trying to save a language in the digital
+                age. It all started in 2006, when I began writing a Linux blog in Kannada - <a href="https://linuxaayana.net" target="_blank" rel="noopener">Linuxaayana</a> -
+                back when almost nobody was talking about free software in my mother tongue. The blog grew into a community,
+                the community grew into <a href="#sanchaya">Sanchaya</a>, and one thing led to another across
+                <a href="#servantsofknowledge">#ServantsOfKnowledge</a> and the <a href="#sanchi">Sanchi Foundation</a>.
+            </p>
+            <div class="pillars">
+                <div class="pillar">
+                    <h4>Digital Archiving</h4>
+                    <p>Running #ServantsOfKnowledge - a volunteer community that has digitized 1.75 lakh+ books and manuscripts in 20+ languages and made them freely available on the Internet Archive.</p>
+                </div>
+                <div class="pillar">
+                    <h4>Language Technology</h4>
+                    <p>Founded Sanchaya to build open-source tools, fonts and research platforms for Kannada - from legacy font conversion to literary research tools.</p>
+                </div>
+                <div class="pillar">
+                    <h4>Heritage Documentation</h4>
+                    <p>Co-founded Sanchi Foundation to record folk and classical art forms, theatre and indigenous knowledge as freely licensed archives.</p>
+                </div>
+                <div class="pillar">
+                    <h4>Open Knowledge</h4>
+                    <p>A Wikipedian since 2007, a Mozilla Rep, a Creative Commons certified educator - and author of <em>Creative Commons Kannada 101</em>.</p>
+                </div>
+            </div>
+            <div class="stats">
+                <div class="stat"><div class="num">20+</div><div class="lbl">years in technology</div></div>
+                <div class="stat"><div class="num">1.75 lakh+</div><div class="lbl">books &amp; manuscripts digitized (SoK)</div></div>
+                <div class="stat"><div class="num">20+</div><div class="lbl">Indian languages archived</div></div>
+                <div class="stat"><div class="num">1 crore+</div><div class="lbl">pages scanned in a year</div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Journey -->
+    <section class="alt" id="journey">
+        <div class="container">
+            <div class="section-label">The long way round</div>
+            <h2>How I got here</h2>
+            <div class="timeline">
+                <div class="tl-item">
+                    <div class="tl-year">2001</div>
+                    <h3>First years: teaching computers</h3>
+                    <p>Started at NIIT, Rajajinagar, Bangalore as faculty - my first love was teaching people how computers work.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-year">2006</div>
+                    <h3>Linuxaayana &amp; the Gnu/Linux Habba</h3>
+                    <p>Began writing about free and open source software in Kannada. Helped organise the first localized install fest - <strong>Gnu/Linux Habba</strong> - which drew 300+ people to a small workshop in Bengaluru.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-year">2010</div>
+                    <h3>Founded Sanchaya</h3>
+                    <p>Started the Kannada language technology research forum - building open tools for Kannada literary research, starting with Vachana Sanchaya.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-year">2014</div>
+                    <h3>Co-founded Sanchi Foundation</h3>
+                    <p>Founded a not-for-profit to document audio-visual heritage - theatre, folk and classical art forms - released openly under Creative Commons.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-year">2019</div>
+                    <h3>#ServantsOfKnowledge</h3>
+                    <p>With the Internet Archive and Public.Resource.Org, began scanning out-of-copyright books at the Indian Academy of Sciences - the start of a project that now spans 1.75 lakh+ books and manuscripts in 20+ languages.</p>
+                </div>
+                <div class="tl-item">
+                    <div class="tl-year">Today</div>
+                    <h3>Still building language technology</h3>
+                    <p>Continuing to build the next generation of language technology - technical support, e-book manufacturing and digital consulting centred on Kannada and other Indian languages.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ServantsOfKnowledge -->
+    <section class="initiative color-sok" id="servantsofknowledge">
+        <div class="container">
+            <div class="initiative-head">
+                <div class="section-label">The big one</div>
+                <h2>Servants of Knowledge</h2>
+                <span class="initiative-badge badge-sok">#ServantsOfKnowledge</span>
+            </div>
+            <p class="section-intro">
+                In 2019, with a scanner provided by <a href="https://public.resource.org" target="_blank" rel="noopener">Public.Resource.Org</a>
+                and the support of the <a href="https://archive.org" target="_blank" rel="noopener">Internet Archive</a>, we started scanning
+                out-of-copyright books at the Indian Academy of Sciences in Bengaluru. What began as a few stacks of old books has grown into a
+                volunteer-powered movement that has made <strong>1.75 lakh+ books and manuscripts across 20+ languages</strong> - Kannada, Konkani, Tulu, Sindhi,
+                Sanskrit, Tamil and more - freely accessible worldwide. We've digitized rare copies found in Karnataka, vintage magazines and
+                newspapers, and invaluable heritage material like <strong>Talegari</strong> (palm-leaf manuscripts) and <strong>Tadapatra</strong>.
+                In the past year alone we scanned over <strong>1 crore pages</strong>, and made <strong>around 40,000 books at the National Law School
+                of India University (NLSIU)</strong> accessible to visually impaired students and researchers. Read about the initiative in
+                <a href="https://www.technologyreview.com/2023/10/25/1081572/india-digitize-rare-documents-internet-archive-library-servants-of-knowledge" target="_blank" rel="noopener">MIT Technology Review</a>.
+            </p>
+            <div class="cards">
+                <div class="card">
+                    <h3><a href="https://archive.org/details/ServantsOfKnowledge" target="_blank" rel="noopener">Internet Archive Collection</a></h3>
+                    <p>1.75 lakh+ digitized books, manuscripts, magazines and journals in 20+ Indian languages - freely downloadable, searchable, with OCR.</p>
+                    <div class="links"><a href="https://archive.org/details/ServantsOfKnowledge" target="_blank" rel="noopener">Browse collection →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/ServantsOfKnowledge" target="_blank" rel="noopener">Open Source Toolkit</a></h3>
+                    <p>We build and share the tools we scan with - OCR apps, metadata managers, corpus builders and archive indexes. All open source.</p>
+                    <div class="links"><a href="https://github.com/ServantsOfKnowledge" target="_blank" rel="noopener">See all repos →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/ServantsOfKnowledge/sok-ocr" target="_blank" rel="noopener">SoK OCR</a></h3>
+                    <p>Browser-based OCR built on Tesseract.js with multi-language support for Indic scripts.</p>
+                    <div class="links"><a href="https://github.com/ServantsOfKnowledge/sok-ocr" target="_blank" rel="noopener">GitHub →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/ServantsOfKnowledge/sok-oge" target="_blank" rel="noopener">Official Gazette Explorer</a></h3>
+                    <p>Digitized official gazettes - a growing public record of government publications in Indian languages.</p>
+                    <div class="links"><a href="https://github.com/ServantsOfKnowledge/sok-oge" target="_blank" rel="noopener">GitHub →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/ServantsOfKnowledge/digital-archive-corpus-toolkit" target="_blank" rel="noopener">Corpus Toolkit</a></h3>
+                    <p>Downloader, metadata scraper and corpus builder for archival collections - the data backbone of the initiative.</p>
+                    <div class="links"><a href="https://github.com/ServantsOfKnowledge/digital-archive-corpus-toolkit" target="_blank" rel="noopener">GitHub →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/ServantsOfKnowledge/sok-drive-index" target="_blank" rel="noopener">Drive Index &amp; Archive Stats</a></h3>
+                    <p>Tools to catalogue scans across cloud drives and track the real-world impact of every uploaded book.</p>
+                    <div class="links"><a href="https://github.com/ServantsOfKnowledge/sok-drive-index" target="_blank" rel="noopener">GitHub →</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sanchaya -->
+    <section class="initiative alt color-sanchaya" id="sanchaya">
+        <div class="container">
+            <div class="initiative-head">
+                <div class="section-label">Founded 2010</div>
+                <h2>Sanchaya · ಸಂಚಯ</h2>
+                <span class="initiative-badge badge-sanchaya">Kannada Language Technology</span>
+            </div>
+            <p class="section-intro">
+                <a href="https://sanchaya.org" target="_blank" rel="noopener">Sanchaya</a> (ಸಂಚಯ) is the forum I founded in 2010 with a
+                straightforward idea: literary research shouldn't be locked inside printed volumes. We build free, open tools that let
+                anyone - a student, a scholar, a curious reader - explore Kannada literature. The flagship, <strong>Vachana Sanchaya</strong>,
+                opened up 25,000 vachanas from the 10th–12th century to the public. The same approach now covers the Dasa movement,
+                Ranna and Janna, Sarvajna, Kavirajamarga, dictionaries, and the digitization of vintage Kannada books. Today Sanchaya
+                tracks <a href="https://sanchaya.github.io" target="_blank" rel="noopener">200+ projects and resources</a> across
+                <a href="https://github.com/sanchaya" target="_blank" rel="noopener">241 open repositories</a>.
+            </p>
+            <div class="cards">
+                <div class="card">
+                    <h3><a href="https://vachana.sanchaya.net" target="_blank" rel="noopener">Vachana Sanchaya · ವಚನ ಸಂಚಯ</a></h3>
+                    <p>A landmark research tool bringing 25,000 vachanas from the 10th–12th century to anyone with a browser.</p>
+                    <div class="links"><a href="https://github.com/sanchaya/vachanasanchaya" target="_blank" rel="noopener">GitHub →</a> <a href="https://vachana.sanchaya.net" target="_blank" rel="noopener">Visit →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/dasasanchaya" target="_blank" rel="noopener">Dasa Sanchaya · ದಾಸ ಸಂಚಯ</a></h3>
+                    <p>13,973 kirtanas and 363,000+ words, cross-linked to composers - built for Dasa Sahitya research.</p>
+                    <div class="links"><a href="https://daasa.sanchaya.net" target="_blank" rel="noopener">Visit →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/kannada-font-converter" target="_blank" rel="noopener">Kannada Font Converter</a></h3>
+                    <p>Convert legacy ASCII Kannada fonts (Nudi, Baraha, ShreeLipi) to Unicode - and back. The bridge old texts need.</p>
+                    <div class="links"><a href="https://github.com/sanchaya/kannada-font-converter" target="_blank" rel="noopener">GitHub →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://fonts.sanchaya.net" target="_blank" rel="noopener">Karnata Typeface Revivals</a></h3>
+                    <p>Recreating historic Kannada typefaces - the Basel Mission Press face, G. T. Narayana Rao's, and more - as open fonts.</p>
+                    <div class="links"><a href="https://github.com/sanchaya/karnata-gtn-typeface" target="_blank" rel="noopener">GitHub →</a> <a href="https://fonts.sanchaya.net" target="_blank" rel="noopener">Fonts →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/pustakasanchaya" target="_blank" rel="noopener">Pustaka Sanchaya · ಪುಸ್ತಕ ಸಂಚಯ</a></h3>
+                    <p>Index and discovery for public domain Kannada books - and a crowd effort to rebuild metadata when DLI and OUDL went dark.</p>
+                    <div class="links"><a href="https://pustaka.sanchaya.net" target="_blank" rel="noopener">Visit →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/padasanchaya" target="_blank" rel="noopener">Pada Sanchaya · ಪದ ಸಂಚಯ</a></h3>
+                    <p>A growing Kannada lexicon - word corpus to feed future spell and grammar checkers.</p>
+                    <div class="links"><a href="https://pada.sanchaya.net" target="_blank" rel="noopener">Visit →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/kannada-chandassu" target="_blank" rel="noopener">Kannada Chandassu · ಛಂದಸ್ಸು</a></h3>
+                    <p>Computational analysis of Kannada prosody - scanning metres and poetic structure.</p>
+                    <div class="links"><a href="https://github.com/sanchaya/kannada-chandassu" target="_blank" rel="noopener">GitHub →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/tesseract-training-kannada" target="_blank" rel="noopener">OCR Training for Kannada</a></h3>
+                    <p>Automated Tesseract training for Kannada and other Indic languages using our revival fonts.</p>
+                    <div class="links"><a href="https://github.com/sanchaya/tesseract-training-kannada" target="_blank" rel="noopener">GitHub →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/karnata-sanchaya" target="_blank" rel="noopener">Karnata Sanchaya</a></h3>
+                    <p>An interactive historical atlas of Karnataka - dynasties, kings and inscriptions mapped through time.</p>
+                    <div class="links"><a href="https://github.com/sanchaya/karnata-sanchaya" target="_blank" rel="noopener">GitHub →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/rannasanchaya" target="_blank" rel="noopener">Ranna, Janna, Sarvajna, Kavirajamarga</a></h3>
+                    <p>Research platforms for the classical canon - the ratnatraya and the earliest Kannada poetics.</p>
+                    <div class="links"><a href="https://ranna.sanchaya.net" target="_blank" rel="noopener">Ranna →</a> <a href="https://sarvajna.sanchaya.net" target="_blank" rel="noopener">Sarvajna →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/sanchaya-api" target="_blank" rel="noopener">Sanchaya API</a></h3>
+                    <p>Open data API giving developers and researchers programmatic access to Sanchaya's datasets.</p>
+                    <div class="links"><a href="https://github.com/sanchaya/sanchaya-api" target="_blank" rel="noopener">GitHub →</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sanchi Foundation -->
+    <section class="initiative color-sanchi" id="sanchi">
+        <div class="container">
+            <div class="initiative-head">
+                <div class="section-label">Co-founded 2014</div>
+                <h2>Sanchi Foundation · ಸಂಚಿ ಫೌಂಡೇಷನ್</h2>
+                <span class="initiative-badge badge-sanchi">Archiving for the future</span>
+            </div>
+            <p class="section-intro">
+                In 2014, with a group of like-minded friends, I co-founded the <a href="https://sanchifoundation.org" target="_blank" rel="noopener">Sanchi Foundation</a> -
+                a not-for-profit documenting audio-visual heritage. If #ServantsOfKnowledge saves books, Sanchi saves performances:
+                folk and classical art forms, theatre, and streams of indigenous knowledge that are rarely written down. Everything
+                is released under Creative Commons licenses, free for the public - because we believe these recordings belong to
+                everyone. Over the years we've curated <strong>190+ videos</strong>: theatre productions, talks, and rare footage of
+                art forms like Yakshagana and Kathakali.
+            </p>
+            <div class="cards">
+                <div class="card">
+                    <h3><a href="https://sanchifoundation.org/ninasam-archive/" target="_blank" rel="noopener">Ninasam Archive</a></h3>
+                    <p>Documenting the celebrated theatre repertory of Ninasam, Heggodu - Tirugata seasons, Samskruti Shibira, summer workshops and Ranga Prayoga.</p>
+                    <div class="links"><a href="https://sanchifoundation.org/ninasam-archive/" target="_blank" rel="noopener">Explore archive →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://sanchifoundation.org/project_category/yakshagana/" target="_blank" rel="noopener">Yakshagana &amp; Kathakali</a></h3>
+                    <p>Recording the coastal Karnataka dance-drama - including a rare Yakshagana/Kathakkali juxtaposition of Dushshasana Vadhe.</p>
+                    <div class="links"><a href="https://sanchifoundation.org/project_category/yakshagana/" target="_blank" rel="noopener">View projects →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://sanchifoundation.org/project/knowledge-series/" target="_blank" rel="noopener">Sanchi Knowledge Series</a></h3>
+                    <p>Capturing leading thinkers - Dr. K. Ullas Karanth, Prof. S. Settar, Bangalore's lakes, Ranga Sangeetha and more.</p>
+                    <div class="links"><a href="https://sanchifoundation.org/project/knowledge-series/" target="_blank" rel="noopener">Watch series →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://sanchifoundation.org/project/ranga-sangeeta/" target="_blank" rel="noopener">Ranga Sangeeta · ರಂಗ ಸಂಗೀತ</a></h3>
+                    <p>Recording the music of the stage - theatre songs and musical traditions documented with LokaCharita.</p>
+                    <div class="links"><a href="https://sanchifoundation.org/project/ranga-sangeeta/" target="_blank" rel="noopener">Explore →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://sanchifoundation.org/project/netravathi-river-diversion-documentation-project/" target="_blank" rel="noopener">Netravathi River Documentation</a></h3>
+                    <p>Documenting the environmental and social dimensions of the Netravathi river diversion.</p>
+                    <div class="links"><a href="https://sanchifoundation.org/project/netravathi-river-diversion-documentation-project/" target="_blank" rel="noopener">Learn more →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://sanchifoundation.org/project/training/" target="_blank" rel="noopener">Training &amp; Workshops</a></h3>
+                    <p>Annual short-film workshops at Ninasam, Heggodu - training a new generation of Kannada documentarians.</p>
+                    <div class="links"><a href="https://sanchifoundation.org/project/training/" target="_blank" rel="noopener">View training →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://github.com/sanchaya/sanchi-annual-reports" target="_blank" rel="noopener">Annual Reports</a></h3>
+                    <p>Open annual reports (2022–2025) documenting projects, impact and finances.</p>
+                    <div class="links"><a href="https://github.com/sanchaya/sanchi-annual-reports" target="_blank" rel="noopener">Read reports →</a></div>
+                </div>
+                <div class="card">
+                    <h3><a href="https://www.youtube.com/c/SanchiFoundationOnline/" target="_blank" rel="noopener">On YouTube</a></h3>
+                    <p>190+ curated videos of theatre, folk art, and culture - free for everyone to watch.</p>
+                    <div class="links"><a href="https://www.youtube.com/c/SanchiFoundationOnline/" target="_blank" rel="noopener">Watch →</a></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Community -->
+    <section class="alt" id="community">
+        <div class="container">
+            <div class="section-label">Volunteering</div>
+            <h2>Community is where it all started</h2>
+            <p class="section-intro">
+                Everything I've built grew out of volunteering. I've been a Wikipedia editor since 2007 and a sysop on Kannada
+                Wikipedia, a Mozilla Rep for Bengaluru, and a WordPress translator for Kannada. Along the way I helped run
+                community experiments like <strong>Arivina Alegalu</strong> and <strong>Hejje</strong> - TED-style gatherings that
+                gave "common people" a stage to share knowledge.
+            </p>
+            <div class="chips">
+                <span class="chip"><a href="https://meta.wikimedia.org/wiki/User:Omshivaprakash" target="_blank" rel="noopener">Wikipedia</a> · editor &amp; sysop since 2007</span>
+                <span class="chip"><a href="https://reps.mozilla.org/u/omshivaprakash" target="_blank" rel="noopener">Mozilla</a> · rep, Firefox L10n</span>
+                <span class="chip"><a href="https://rotarynewsonline.org/qr-code-for-bidars-whispering-monuments-2/" target="_blank" rel="noopener">Bidar Fort QR Pedia</a> · preserving Bidri art</span>
+                <span class="chip">WordPress · Kannada translator &amp; community editor</span>
+                <span class="chip">Wikimedia India · SIG chair, Kannada</span>
+                <span class="chip">Creative Commons · certified educator</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards -->
+    <section id="awards">
+        <div class="container">
+            <div class="section-label">Recognition</div>
+            <h2>Awards &amp; honours</h2>
+            <div class="awards">
+                <div class="award">
+                    <div class="year">2024</div>
+                    <div>
+                        <h3>Ramanasri Sharana Seva Prashasti</h3>
+                        <p>From the Akhila Bharata Sharana Sahitya Parishat &amp; Ramanashree Pratishthana - for Sanchaya &amp; Sanchi Foundation's service to Sharana literature research, modern vachana composition, vachana music and culture.</p>
+                    </div>
+                </div>
+                <div class="award">
+                    <div class="year">2022</div>
+                    <div>
+                        <h3>Sharana Sri Puraskara</h3>
+                        <p>Basavakendra, Shivamogga.</p>
+                    </div>
+                </div>
+                <div class="award">
+                    <div class="year">2022</div>
+                    <div>
+                        <h3>Deccan Herald Changemaker 22</h3>
+                        <p>Named among Deccan Herald's <a href="https://22in22.deccanherald.com/omshivaprakash-h-l" target="_blank" rel="noopener">Changemakers of 2022</a>.</p>
+                    </div>
+                </div>
+                <div class="award">
+                    <div class="year">2021</div>
+                    <div>
+                        <h3>News18 Kannada - Varshada Kannadiga</h3>
+                        <p>Science &amp; Technology category. <a href="https://www.youtube.com/watch?v=FPqNwjHPtz0" target="_blank" rel="noopener">Watch →</a></p>
+                    </div>
+                </div>
+                <div class="award">
+                    <div class="year">2020</div>
+                    <div>
+                        <h3>Prajavani - Varshada Kannadiga</h3>
+                        <p>Technology Yuva Sadhakaru, Bengaluru Rural. <a href="https://20in20.prajavani.net/h-l-omshivaprakash-technology-yuva-sadhakaru-bengaluru-rural" target="_blank" rel="noopener">Read →</a></p>
+                    </div>
+                </div>
+                <div class="award">
+                    <div class="year">-</div>
+                    <div>
+                        <h3>Rotary Club - Rajyotsava Award</h3>
+                        <p>For service to Karnataka's language and culture.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Talks & Press -->
+    <section class="alt" id="recognition">
+        <div class="container">
+            <div class="section-label">Talks &amp; press</div>
+            <h2>Highlights</h2>
+            <div class="press">
+                <div class="press-item">
+                    <div class="who">MIT Technology Review · Oct 2023</div>
+                    <h3><a href="https://www.technologyreview.com/2023/10/25/1081572/india-digitize-rare-documents-internet-archive-library-servants-of-knowledge" target="_blank" rel="noopener">The grassroots push to digitize India's most precious documents</a></h3>
+                    <p>Profiles the Servants of Knowledge operation - scanning about 1.4 million pages a month across Bengaluru.</p>
+                </div>
+                <div class="press-item">
+                    <div class="who">CreativeMornings Bengaluru · Feb 2025</div>
+                    <h3><a href="https://creativemornings.com/talks/omshivaprakash-h-l" target="_blank" rel="noopener">Uncovering the Layers of Language Preservation</a></h3>
+                    <p>Keynote on the layers of language preservation - from Vachana Sanchaya to the public impact of digitization.</p>
+                </div>
+                <div class="press-item">
+                    <div class="who">IndiaFOSS · 2022</div>
+                    <h3><a href="https://indiafoss.net/2022/cfp/submissions/scanning-is-the-new-spinning-digitization-open-knowledge-initiatives-around" target="_blank" rel="noopener">Scanning is the new spinning</a></h3>
+                    <p>Digitization and open knowledge initiatives around you - <a href="https://www.youtube.com/watch?v=EGj5i1jfsGA" target="_blank" rel="noopener">watch the talk →</a></p>
+                </div>
+                <div class="press-item">
+                    <div class="who">Wikimedia Technology Summit · 2023</div>
+                    <h3>Public archives and participation - past, present and future</h3>
+                    <p>Panel discussion at the <a href="https://indicwiki.iiit.ac.in/summit-2023/" target="_blank" rel="noopener">Indic Wiki Technology Summit</a>, IIIT Hyderabad.</p>
+                </div>
+                <div class="press-item">
+                    <div class="who">Bangalore International Centre · May 2023</div>
+                    <h3><a href="https://www.youtube.com/watch?v=NX81mlrbqp8" target="_blank" rel="noopener">#ServantsOfKnowledge first public event</a></h3>
+                    <p>Launching the initiative in public - with a follow-up at Gandhi Bhavan with HindSwaraj.</p>
+                </div>
+                <div class="press-item">
+                    <div class="who">Hampi Kannada University · Karnataka Arebhashe Academy</div>
+                    <h3>Lectures on digitization &amp; open knowledge</h3>
+                    <p>On Kannada literature and digitization today and tomorrow, and on Unicode, open knowledge and the Arebhashe language.</p>
+                </div>
+                <div class="press-item">
+                    <div class="who">More</div>
+                    <h3>And many more</h3>
+                    <p>MiniDebConf India 2021, Wikimedia Wikimeet India 2021, FOSS United Bengaluru, Creative Commons Lightning Talk 2020, Wikisource Advanced Training 2019, the 78th &amp; 81st Akhila Bharata Kannada Sahitya Sammelanas, Mathru Bhasha, and Vachana Vijayotsava.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="links">
+                <a href="https://github.com/omshivaprakash" target="_blank" rel="noopener">GitHub</a>
+                <a href="https://sanchaya.org" target="_blank" rel="noopener">Sanchaya</a>
+                <a href="https://sanchifoundation.org" target="_blank" rel="noopener">Sanchi Foundation</a>
+                <a href="https://archive.org/details/ServantsOfKnowledge" target="_blank" rel="noopener">SoK on Internet Archive</a>
+                <a href="https://linuxaayana.net" target="_blank" rel="noopener">Linuxaayana</a>
+                <a href="https://platonic.techfiz.info" target="_blank" rel="noopener">Blog</a>
+                <a href="https://twitter.com/omshivaprakash" target="_blank" rel="noopener">X</a>
+                <a href="https://www.linkedin.com/in/omshivaprakash" target="_blank" rel="noopener">LinkedIn</a>
+            </div>
+            <p>Omshivaprakash H L · Bengaluru, India · Speaks Kannada, English, Hindi · Content on linked projects is shared under open licenses (CC, OFL, GPL).</p>
+        </div>
+    </footer>
+
+    <script>
+        var profilePics = [
+            "https://live.staticflickr.com/65535/54332382422_1738018d48_b.jpg",
+            "https://live.staticflickr.com/65535/54333513368_bcf925fb9f_b.jpg"
+        ];
+        document.getElementById("profile-pic").src = profilePics[Math.floor(Math.random() * profilePics.length)];
+    </script>
+
 </body>
 </html>
-
