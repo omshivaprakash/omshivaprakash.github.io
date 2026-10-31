@@ -162,6 +162,12 @@
         .award p { font-size: 14px; color: var(--span-color); }
 
         /* ---------- Press ---------- */
+        .videos { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+        .video { display: block; color: var(--text-color1); }
+        .video:hover { text-decoration: none; }
+        .video img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 6px; margin-bottom: 8px; }
+        .video .who { font-size: 12px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: var(--span-color); }
+        .video h3 { font-size: 16px; }
         .press { display: grid; gap: 14px; }
         .press-item {
             background: var(--third-color); border: 1px solid var(--border-color); border-radius: var(--radius);
@@ -239,6 +245,7 @@
             <a href="#community">Community</a>
             <a href="#awards">Awards</a>
             <a href="#recognition">Talks &amp; Press</a>
+            <a href="#videos">Videos</a>
         </div>
     </nav>
 
@@ -625,10 +632,55 @@
                     <p>On Kannada literature and digitization today and tomorrow, and on Unicode, open knowledge and the Arebhashe language.</p>
                 </div>
                 <div class="press-item">
+                    <div class="who">The News Minute</div>
+                    <h3><a href="https://www.thenewsminute.com/karnataka/forgotten-kannada-literature-these-groups-are-turning-digital-saviours-144223" target="_blank" rel="noopener">For forgotten Kannada literature, these groups are turning into digital saviours</a></h3>
+                    <p>On the groups digitizing Kannada literature, including Sanchaya and Servants of Knowledge.</p>
+                </div>
+                <div class="press-item">
+                    <div class="who">The Federal</div>
+                    <h3><a href="https://thefederal.com/the-eighth-column/how-bengaluru-techies-are-saving-kannada-literature" target="_blank" rel="noopener">How Bengaluru techies are saving Kannada literature</a></h3>
+                    <p>On Sanchaya, Sanchi Foundation and the audio-visual archive of Kannada arts and culture.</p>
+                </div>
+                <div class="press-item">
+                    <div class="who">Times of India</div>
+                    <h3><a href="https://timesofindia.indiatimes.com/city/bengaluru/karnataka-historical-atlas-from-temples-to-battles-states-past-comes-alive-on-digital-map/articleshow/135409222.cms" target="_blank" rel="noopener">Karnataka historical atlas: states past comes alive on digital map</a></h3>
+                    <p>Coverage of the Karnataka historical atlas digital map.</p>
+                </div>
+                <div class="press-item">
                     <div class="who">More</div>
                     <h3>And many more</h3>
                     <p>MiniDebConf India 2021, Wikimedia Wikimeet India 2021, FOSS United Bengaluru, Creative Commons Lightning Talk 2020, Wikisource Advanced Training 2019, the 78th &amp; 81st Akhila Bharata Kannada Sahitya Sammelanas, Mathru Bhasha, and Vachana Vijayotsava.</p>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Videos -->
+    <section id="videos">
+        <div class="container">
+            <div class="section-label">On YouTube</div>
+            <h2>Talks &amp; appearances</h2>
+            <div class="videos">
+                <a class="video" href="https://www.youtube.com/watch?v=RJE4FCwUfrk" target="_blank" rel="noopener">
+                    <img src="https://img.youtube.com/vi/RJE4FCwUfrk/hqdefault.jpg" alt="" loading="lazy">
+                    <div class="who">CreativeMornings Bengaluru · 2025</div>
+                    <h3>Uncovering the Layers of Language Preservation</h3>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=8JL1ZBJ-VMc" target="_blank" rel="noopener">
+                    <img src="https://img.youtube.com/vi/8JL1ZBJ-VMc/hqdefault.jpg" alt="" loading="lazy">
+                    <div class="who">DH Changemakers · 2022</div>
+                    <h3>Making Kannada Literature Digitally Accessible</h3>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=EGj5i1jfsGA" target="_blank" rel="noopener">
+                    <img src="https://img.youtube.com/vi/EGj5i1jfsGA/hqdefault.jpg" alt="" loading="lazy">
+                    <div class="who">IndiaFOSS · 2022</div>
+                    <h3>Scanning is the new spinning</h3>
+                </a>
+                <a class="video" href="https://www.youtube.com/watch?v=NX81mlrbqp8" target="_blank" rel="noopener">
+                    <img src="https://img.youtube.com/vi/NX81mlrbqp8/hqdefault.jpg" alt="" loading="lazy">
+                    <div class="who">Bangalore International Centre · 2023</div>
+                    <h3>#ServantsOfKnowledge first public event</h3>
+                </a>
             </div>
         </div>
     </section>
